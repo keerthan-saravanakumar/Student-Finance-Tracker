@@ -1,62 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
   <title>Student Finance Tracker</title>
+  <link rel="icon" type="image/png" href="piggy-bank.png">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <h1>Student Finance & Budget Tracker</h1>
-
-  <div class="summary">
-    <div>
-      <h3>Total Income</h3>
-      <p id="totInc">0</p>
+  <header>
+    <div class="wrap">
+      <h1><img class="mark" src="piggy-bank.png" alt="Student Finance Tracker" width="60" height="60"></h1>
+      <span class="storage">Saved on this device</span>
     </div>
-
-    <div>
-      <h3>Total Expense</h3>
-      <p id="totExp">0</p>
+  </header>
+  <main class="wrap">
+    <p id="storageError" role="alert" tabindex="-1"></p>
+    <section class="summary" aria-label="All-time totals" aria-live="polite" aria-atomic="true">
+      <div class="balance">
+        <h2>Current balance</h2>
+        <strong id="bal">₹0.00</strong>
+      </div>
+      <div class="flow">
+        <div class="totals">
+          <div><h3><span class="dot"></span>Total income</h3><strong id="totInc">₹0.00</strong></div>
+          <div><h3><span class="dot"></span>Total expenses</h3><strong id="totExp">₹0.00</strong></div>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="incomeShare"></span><span id="expenseShare"></span></div>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="entry">
+        <h2>Add transaction</h2>
+        <form id="fForm">
+          <fieldset>
+            <legend>Type</legend>
+            <div class="types">
+              <label><input type="radio" name="type" value="expense" checked>Expense</label>
+              <label><input type="radio" name="type" value="income">Income</label>
+            </div>
+          </fieldset>
+          <label for="amtIn">Amount (₹)</label>
+          <input type="number" id="amtIn" min="0.01" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0.00" required>
+          <label for="catIn">Category</label>
+          <input type="text" id="catIn" maxlength="80" placeholder="e.g. Food, travel, rent" required>
+          <label for="dateIn">Date</label>
+          <input type="date" id="dateIn" min="0001-01-01" max="9999-12-31" required>
+          <button class="submit" type="submit"><span aria-hidden="true">+</span> Add transaction</button>
+        </form>
+      </section>
+      <section class="history">
+        <div class="heading">
+          <h2>Transactions</h2>
+          <div class="filters" role="group" aria-label="Filter transactions">
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="income" aria-pressed="false">Income</button>
+            <button data-filter="expense" aria-pressed="false">Expenses</button>
+          </div>
+        </div>
+        <div class="notice">
+          <span id="message" role="status"></span>
+          <button id="undo" hidden>Undo</button>
+        </div>
+        <p id="empty"></p>
+        <ul id="finList"></ul>
+      </section>
     </div>
-
-    <div>
-      <h3>Balance</h3>
-      <p id="bal">0</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Add transaction</h2>
-
-    <form id="fForm">
-      <input type="number" id="amtIn" placeholder="Amount">
-      
-      <select id="typIn">
-        <option value="">Select Type</option>
-          <option value= "income">Income</option>
-        <option value= "expense">Expense</option>
-      </select>
-
-       <input type="text" id="catIn" placeholder="Category (Food, Travel...)">
-      <input type= "date" id="dateIn">
-
-      <button type="submit">Add</button>
-    </form>
-  </div>
-
-  <div class="filter">
-      <button id="allBtn">All</button>
-     <button id="incBtn">Income</button>
-        <button id="expBtn">Expense</button>
-  </div>
-
-  <div class="card">
-    <h2>Transactions</h2>
-    <ul id="finList"></ul>
-  </div>
-
-  <script src="script.js"></script>
+  </main>
 </body>
 </html>
-
