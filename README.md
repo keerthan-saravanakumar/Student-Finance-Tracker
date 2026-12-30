@@ -1,94 +1,55 @@
-# **💸 Student Finance Tracker**
+# Student Finance Tracker
 
-A simple and responsive finance tracking web application built using **HTML, CSS, and JavaScript**. This project is designed specifically to help students manage their budgets, track income and expenses, and visualize their spending habits directly in the browser.
+[**Open the live app ↗**](https://student-finance-tracker-project.vercel.app/)
 
----
+Track allowances, part-time earnings and everyday expenses in Indian rupees. The tracker calculates your balance as you add transactions and keeps the ledger in your browser.
 
-**## ✨ Features**
+![Student Finance Tracker showing ₹9,500 in income, ₹2,735.50 in expenses and a ₹6,764.50 balance](docs/tracker.png)
 
-* **Automatic Balance Update:** Real-time calculation of total income, total expenses, and current balance.
-* **Comprehensive Tracking:** Add transactions with specific details including amount, category, date, and type.
-* **Filtering Options:** Easily toggle views between "All" transactions, "Income" only, or "Expenses" only.
-* **Delete Functionality:** Remove individual records from your history with a single click.
-* **Data Persistence:** Integrated with `localStorage` to ensure data remains saved even after refreshing the page or closing the browser.
-* **Visual Indicators:** Instant recognition of financial flow with color-coded borders (Green for income, Red for expenses).
-* **Responsive Design:** Optimized layout for seamless use on both desktop and mobile screens.
+*The screenshot uses sample transactions. Your first visit starts with an empty ledger.*
 
----
+## Using the tracker
 
-**## 🚀 Getting Started**
+1. Choose **Income** or **Expense**, enter the amount and category, and select a date.
+2. Select **Add transaction**. The newest entry appears first and the balance updates immediately.
+3. Use **All**, **Income** or **Expenses** to narrow the list. The summary always covers the entire ledger.
+4. Select **×** to delete a transaction. **Undo** restores the last deletion until you change the ledger again or reload.
 
-**### Prerequisites**
-Any modern web browser (e.g., Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari).
+The green and orange segments show how much of the total money recorded came in and went out. For example, ₹1,000 of income and ₹500 of expenses leave a ₹500 balance, with income taking up two thirds of the bar.
 
-**### Installation**
-1. Download or clone the project files to your local machine.
-2. Ensure your folder structure matches the following:
-   ```text
-   ├── index.html
-   ├── Project.css
-   └── Project.js
+## How it works
 
-   Open index.html in your browser to launch the application.
+The app uses semantic HTML, responsive CSS and vanilla JavaScript. It runs as a static site on Vercel with no build step or external packages.
 
-## 🛠️ Usage
+| Area | Implementation |
+| --- | --- |
+| Currency | Converts amounts to integer paise before adding them and formats totals with `Intl.NumberFormat`. |
+| Validation | Requires a positive amount with up to two decimal places, a nonblank category and a valid date. |
+| Rendering | Inserts categories as plain text with `textContent` and uses one delegated click handler for row deletion. |
+| Persistence | Stores entries under the `fin` key in `localStorage`. Checks for changes from other tabs before writing and blocks overwrites if saved data is unreadable. |
+| Accessibility | Provides labelled controls, keyboard focus indicators and live announcements for balance changes and transaction actions. |
 
-Enter Details: Input the Amount, Type (Income/Expense), Category, and Date in the provided form.
+### Where your data lives
 
-Add Transaction: Click the Add button to save the record. If any fields are empty, a validation alert will appear.
+Transactions stay in the browser profile and site where you entered them. The live site and a local copy have separate ledgers. Anyone using the same browser profile can access the entries, and clearing site data removes them.
 
-View Totals: The balance and totals will update automatically at the top of the dashboard.
+## Run locally
 
-Filter Records: Use the navigation buttons (All / Income / Expense) to sort your transaction history.
+```sh
+git clone https://github.com/keerthan-saravanakumar/Student-Finance-Tracker-Project.git
+cd Student-Finance-Tracker-Project
+```
 
-Manage History: Click the X button next to any transaction to delete it.
+Open [index.html](index.html) from the cloned folder in a modern browser. To use a local web server with Python 3, run `python -m http.server 8000 --bind 127.0.0.1` and visit [localhost:8000](http://localhost:8000/).
 
-## 🎨 Design Details
+## Quick verification
 
-Theme: Dark modern UI with soft contrast colors to reduce eye strain.
+Start with an empty ledger in a fresh browser profile.
 
-Focus: Clean layout and high readability tailored for student users.
-
-Color Logic:
-
-Green: Indicates Income.
-
-Red: Indicates Expenses.
-
-## 📜 Technical Overview
-
-### JavaScript Concepts Used:
-
-DOM Manipulation: Dynamically updating the UI as data changes.
-
-Event Handling & Delegation: Managing user interactions and button clicks efficiently.
-
-setTimeout: Used for basic asynchronous behavior and UI feedback.
-
-### Data Management:
-
-Storage: Data is serialized into JSON format and stored in the browser's localStorage.
-
-Logic: All transactions are managed within an array and rendered dynamically to the page.
-
-## 🧩 Project Purpose This project was developed as an academic assignment to demonstrate proficiency in:
-
-Vanilla JavaScript fundamentals.
-
-DOM and Form handling.
-
-Basic data validation logic.
-
-Building frontend logic without external frameworks.
-
-## 📌 Future Improvements
-
-Implement an "Edit Transaction" feature.
-
-Add a monthly financial summary report.
-
-Integrate graphical representations (charts/graphs) for better expense visualization.
-
-👨‍🎓 Created By: Keerthan S
-
-(Academic Project)
+| Action | Expected result |
+| --- | --- |
+| Add ₹100.10 of income and ₹0.20 of expenses | The balance is ₹99.90. |
+| Filter by **Expenses** | Only the expense appears. The balance stays at ₹99.90. |
+| Delete the expense, then select **Undo** | The balance rises to ₹100.10 and returns to ₹99.90. |
+| Reload the page | Both entries and the ₹99.90 balance remain. |
+| Try a negative amount, three decimal places or a blank category | The form rejects the entry and preserves the ledger. |
